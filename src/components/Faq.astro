@@ -1,0 +1,81 @@
+---
+import { faq } from '../data/site';
+---
+
+<section class="faq wrap" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions people actually ask</h2>
+  <div class="qa">
+    {faq.map((item) => (
+      <details>
+        <summary>
+          <span>{item.q}</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  h2 {
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .qa { margin-top: 24px; border-top: 1.5px solid var(--ink); }
+
+  details { border-bottom: 1px solid var(--hair); }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 12px 0;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  .toggle {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  .toggle::before,
+  .toggle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 16px;
+    height: 4px;
+    background: var(--marker);
+    transition: rotate 200ms var(--ease-out);
+  }
+
+  .toggle::after { rotate: 90deg; }
+  details[open] .toggle::after { rotate: 0deg; }
+
+  details p {
+    max-width: 62ch;
+    padding-bottom: 20px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+</style>

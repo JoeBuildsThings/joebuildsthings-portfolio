@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# vendored agent skills, installed by scripts/install-skills.sh
+.claude/skills/
+.taste-skill/
+.impeccable/
+.claude/agents/

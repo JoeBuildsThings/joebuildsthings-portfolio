@@ -1,16 +1,17 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 
-import sitemap from '@astrojs/sitemap';
-
-// https://astro.build/config
 export default defineConfig({
   site: 'https://joebuildsthings.vercel.app',
-
-  vite: {
-    plugins: [tailwindcss()],
+  trailingSlash: 'ignore',
+  build: {
+    // Everything ships as files so the CSP can stay strict, no inline styles or scripts.
+    inlineStylesheets: 'never',
   },
-
-  integrations: [sitemap()],
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+      sourcemap: false,
+    },
+  },
 });

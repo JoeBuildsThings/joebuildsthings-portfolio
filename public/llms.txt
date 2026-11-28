@@ -1,0 +1,14 @@
+# Adebiyi Joseph Ayomide (JoeBuildsThings)
+
+> Software developer in Nigeria. Builds web applications for real clients, security tools, Android apps and AI agents. Open to remote roles and freelance work.
+
+## Work
+- [Synsorempire](https://synsorempire.vercel.app): fashion store for a paying client in Ibadan with WhatsApp ordering and a private admin. Next.js, Supabase, Cloudinary.
+- [NetRecon](https://netrecon.vercel.app): external attack surface workbench with DNS, TLS, headers, scoped port checks and a 3D globe. Python, Flask.
+- [JOEBOT](https://github.com/JoeBuildsThings/joebot): terminal AI agent with tool calling, approval gates and provider fallback. Node.js.
+- [GameDeck](https://github.com/JoeBuildsThings/gamedeck): Android performance HUD and game launcher. Kotlin, Jetpack Compose.
+- [Frost Music Player](https://github.com/JoeBuildsThings/frost-music-player): offline first Android music player. Kotlin, Media3.
+
+## Contact
+- Contact details: https://joebuildsthings.vercel.app/#contact
+- GitHub: https://github.com/JoeBuildsThings

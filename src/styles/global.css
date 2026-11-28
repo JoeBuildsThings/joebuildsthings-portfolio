@@ -1,60 +1,229 @@
-@import "tailwindcss";
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import '@fontsource/gochi-hand/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
 
-@theme {
-  --color-bg: #0A0E0B;
-  --color-panel: #111712;
-  --color-line: #1F2A22;
-  --color-ink: #E8EDE9;
-  --color-muted: #98A79C;
-  --color-accent: #22C55E;
-  --color-accent-bright: #4ADE80;
-  --color-accent-dim: #14532D;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+:root {
+  --paper: #f5f4ef;
+  --rule: #e4e2da;
+  --desk: #8e8d88;
+  --desk-line: #a3a29d;
+  --ink: #171614;
+  --ink-2: #45433e;
+  --ink-3: #66635c;
+  --hair: rgb(23 22 20 / 0.12);
+
+  --marker: #d94a24;
+  --yellow: #f3c53f;
+  --green: #1e9e5a;
+  --green-deep: #0e6436;
+  --pink: #f2589b;
+  --blue: #2b50d6;
+  --mint: #c6ebd4;
+  --cream: #f5e6b8;
+  --panel-ink: #1c1b18;
+
+  --sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --hand: 'Gochi Hand', 'Comic Sans MS', cursive;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --gutter: 16px;
+  --sheet: 1120px;
+  --nav-h: 56px;
 }
 
-@layer base {
-  html {
-    background-color: var(--color-bg);
-    color-scheme: dark;
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
+@media (min-width: 900px) {
+  :root { --gutter: 32px; }
+}
 
-  body {
-    background-color: transparent;
-    color: var(--color-ink);
-    font-family: var(--font-mono);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+*, *::before, *::after { box-sizing: border-box; }
 
-  h1, h2, h3 {
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
+* { margin: 0; }
 
-  a { color: inherit; text-decoration: none; }
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+}
 
-  ::selection {
-    background: var(--color-accent);
-    color: var(--color-bg);
-  }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
-  :focus-visible {
-    outline: 2px solid var(--color-accent-bright);
-    outline-offset: 3px;
-    border-radius: 2px;
+body {
+  min-height: 100vh;
+  background-color: var(--desk);
+  background-image:
+    linear-gradient(var(--desk-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; color: inherit; }
+
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+
+p { text-wrap: pretty; }
+
+::selection { background: var(--yellow); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The ruled notebook sheet everything sits on */
+.sheet {
+  position: relative;
+  max-width: var(--sheet);
+  margin: 0 auto;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    var(--rule) 31px 32px
+  );
+}
+
+@media (min-width: 1184px) {
+  .sheet {
+    margin: 32px auto;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 12px 32px rgb(0 0 0 / 0.14);
   }
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+/* Shared: marker note */
+.hand {
+  font-family: var(--hand);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Shared: mono caps label, used for tabs and nav only */
+.caps {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Shared: the pixel square signature */
+.px {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  flex: none;
+}
+
+/* Shared: masking tape */
+.tape {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  background: rgb(240 228 180 / 0.82);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tape.blue { background: rgb(176 196 236 / 0.82); }
+
+/* Shared: buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 20px 8px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 4px 4px 0 var(--blue);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn .icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--blue); }
+}
+
+.btn:active { transform: translate(2px, 2px) scale(0.97); box-shadow: 1px 1px 0 var(--blue); }
+
+/* Shared: underlined text link that draws on hover */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 8px;
+  font-weight: 600;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover::after { transform: scaleX(0.35); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
   }
 }

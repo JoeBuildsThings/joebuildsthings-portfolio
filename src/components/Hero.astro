@@ -1,0 +1,264 @@
+---
+import PixelName from './PixelName.astro';
+import PixelIcon from './PixelIcon.astro';
+import Doodle from './Doodle.astro';
+import { site } from '../data/site';
+---
+
+<section class="hero wrap" id="top" aria-labelledby="hero-name">
+  <img class="avatar a-left" src="/joe.webp" alt="" width="400" height="400" decoding="async" fetchpriority="high" />
+  <div class="avatar a-right" aria-hidden="true"><PixelIcon name="bolt" size={26} /></div>
+
+  <div class="card">
+    <p class="hello hand">
+      my name is
+      <Doodle name="squiggle" class="squiggle" />
+    </p>
+
+    <div class="frame-wrap">
+      <h1 id="hero-name" class="frame">
+        <span class="sr-only">{site.name}, known as </span>
+        <PixelName />
+        <span class="sr-only">Joe. {site.role} in {site.country}. Ships for clients, and breaks it on purpose.</span>
+      </h1>
+      <span class="sticker s1 enter" aria-hidden="true">ships for clients</span>
+      <span class="sticker s2 enter" aria-hidden="true">breaks it on purpose</span>
+    </div>
+
+    <div class="tags" aria-hidden="true">
+      <span class="tag t-yellow enter">
+        <Doodle name="arrow-left" class="arrow" />
+        {site.role}
+      </span>
+      <span class="tag t-mint enter">
+        <Doodle name="arrow-right" class="arrow" />
+        {site.country}
+      </span>
+    </div>
+
+    <p class="status caps"><span class="px live"></span>{site.status}</p>
+  </div>
+
+  <p class="lede">
+    I build software that <Doodle name="target" class="inline-doodle" />
+    <br class="br" />solves real problems <Doodle name="asterisk" class="inline-doodle spin" />
+  </p>
+
+  <a class="btn cta" href={`mailto:${site.email}?subject=Project%20for%20Joe`}>
+    <span class="icon"><PixelIcon name="mail" size={14} /></span>
+    Email me about your project
+  </a>
+
+  <Doodle name="curve" class="curve" />
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 32px;
+    min-height: calc(100svh - var(--nav-h));
+    padding-top: 48px;
+    padding-bottom: 72px;
+    text-align: center;
+  }
+
+  .card {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    width: min(300px, 76vw);
+  }
+
+  .hello {
+    position: relative;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  :global(.squiggle) {
+    width: 44px;
+    margin: 4px auto 0;
+    color: var(--ink-2);
+  }
+
+  .frame-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .frame {
+    position: relative;
+    padding: 20px 22px;
+    border: 2.5px solid var(--marker);
+    border-radius: 3px;
+    rotate: -1deg;
+    background: var(--paper);
+  }
+
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: -5px -3px -3px -6px;
+    border: 1.5px solid var(--marker);
+    border-radius: 6px;
+    rotate: 1.5deg;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .sticker,
+  .tag {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.08);
+    rotate: var(--r);
+  }
+
+  .s1 { --r: -5deg; top: -16px; left: -14px; background: var(--mint); }
+  .s2 { --r: 4deg; top: -14px; right: -12px; background: var(--cream); }
+
+  .tags {
+    display: flex;
+    justify-content: space-between;
+    width: 112%;
+    margin-top: 4px;
+  }
+
+  .tag {
+    position: relative;
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-family: var(--hand);
+    font-size: 17px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
+  }
+
+  .t-yellow { --r: -3deg; background: var(--yellow); }
+  .t-mint { --r: 3deg; background: var(--mint); }
+  @media (min-width: 720px) { .t-mint { margin-right: 56px; } }
+
+  :global(.arrow) {
+    position: absolute;
+    width: 30px;
+    top: -30px;
+    color: var(--ink);
+  }
+
+  .t-yellow :global(.arrow) { left: 70%; transform: scaleX(-1) rotate(-10deg); }
+  .t-mint :global(.arrow) { right: 70%; transform: scaleX(-1) rotate(10deg); }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--ink-2);
+  }
+
+  .live { width: 7px; height: 7px; color: var(--blue); }
+
+  .lede {
+    max-width: 18ch;
+    font-size: clamp(30px, 8vw, 52px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .br { display: none; }
+
+  :global(.inline-doodle) {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    vertical-align: -0.08em;
+  }
+
+  .cta { margin-top: 4px; }
+
+  .avatar {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 3px solid var(--marker);
+    background: var(--yellow);
+    color: var(--ink);
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  }
+
+  .a-left { display: none; }
+  .a-right { display: none; }
+
+  :global(.curve) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    width: 100%;
+    height: 32px;
+  }
+
+  @media (min-width: 720px) {
+    .card { width: 380px; }
+    .hello { font-size: 22px; }
+    .frame { padding: 24px 30px; }
+    .sticker { font-size: 11px; }
+    .s1 { top: -12px; left: -96px; }
+    .s2 { top: -8px; right: -104px; }
+    .tags { position: absolute; inset: auto -120px 34px; width: auto; }
+    .tag { font-size: 19px; }
+    .t-yellow :global(.arrow) { left: 78%; }
+    .t-mint :global(.arrow) { right: 78%; }
+    .br { display: inline; }
+    .avatar { width: 64px; height: 64px; }
+    .a-left { display: block; top: 48%; left: 9%; rotate: -6deg; }
+    .a-right { display: grid; top: 40%; right: 9%; rotate: 8deg; }
+  }
+
+  @media (min-width: 900px) {
+    .card { width: 440px; }
+    .tags { inset: auto -150px 34px; }
+  }
+
+  /* Entrance: stickers land after the name has built */
+  @media (prefers-reduced-motion: no-preference) {
+    .enter { animation: land 300ms var(--ease-out) both; }
+    .s1 { animation-delay: 520ms; }
+    .s2 { animation-delay: 580ms; }
+    .t-yellow { animation-delay: 660ms; }
+    .t-mint { animation-delay: 720ms; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sticker, .tag { transition: rotate 200ms var(--ease-out); }
+      .sticker:hover, .tag:hover { rotate: 0deg; }
+      :global(.spin) { transition: rotate 600ms var(--ease-out); }
+      .lede:hover :global(.spin) { rotate: 90deg; }
+    }
+  }
+
+  @keyframes land {
+    from { opacity: 0; scale: 0.9; rotate: 0deg; }
+  }
+</style>

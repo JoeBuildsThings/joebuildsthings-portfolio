@@ -1,0 +1,158 @@
+---
+import PixelIcon from './PixelIcon.astro';
+import BrandIcon from './BrandIcon.astro';
+import { socials } from '../data/site';
+
+const links = [
+  { href: '#top', label: 'Home', icon: 'home', current: true, desktopOnly: true },
+  { href: '#work', label: 'Work', icon: 'folder' },
+  { href: '#about', label: 'About', icon: 'face' },
+  { href: '#faq', label: 'FAQ', icon: 'spark', desktopOnly: true },
+] as const;
+
+const tones = ['yellow', 'pink', 'green'];
+const shown = socials.slice(0, 3);
+---
+
+<header class="nav">
+  <a class="mark" href="#top" aria-label="JoeBuildsThings, back to top">
+    <PixelIcon name="face" size={16} />
+  </a>
+
+  <nav aria-label="Sections">
+    <ul>
+      {links.map((l) => (
+        <li class:list={[{ 'desk-only': 'desktopOnly' in l && l.desktopOnly }]}>
+          <a class="caps" href={l.href} aria-current={'current' in l && l.current ? 'true' : undefined}>
+            <PixelIcon name={l.icon} size={11} />
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <ul class="socials" aria-label="Elsewhere">
+    {shown.map((s, i) => (
+      <li>
+        <a class={`dot ${tones[i]}`} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+          <BrandIcon name={s.icon} size={13} />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <a class="contact caps" href="#contact">
+    <PixelIcon name="heart" size={11} />
+    Contact
+  </a>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--nav-h);
+    padding-inline: var(--gutter);
+    background: var(--paper);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: var(--ink);
+    flex: none;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .mark:active { transform: scale(0.94); }
+
+  nav ul,
+  .socials {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+  }
+
+  nav ul { gap: 0; }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding-inline: 10px;
+    border-radius: 2px;
+    color: var(--ink);
+    transition: background-color 160ms ease;
+  }
+
+  nav a[aria-current='true'] { background: var(--yellow); }
+
+  @media (hover: hover) and (pointer: fine) {
+    nav a:not([aria-current='true']):hover { background: var(--rule); }
+  }
+
+  .desk-only { display: none; }
+
+  .socials {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .socials { display: none; }
+
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .dot.yellow { background: var(--yellow); }
+  .dot.pink { background: var(--pink); }
+  .dot.green { background: var(--green); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dot:hover { transform: translateY(-2px) rotate(-6deg); }
+  }
+
+  .dot:active { transform: scale(0.94); }
+
+  .contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    margin-left: auto;
+    padding-inline: 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  }
+
+  .contact:active { transform: translate(2px, 2px) scale(0.97); box-shadow: 0 0 0 var(--ink); }
+
+  @media (min-width: 720px) {
+    .nav { gap: 12px; }
+    .desk-only { display: list-item; }
+    .socials { display: flex; }
+    .contact { margin-left: 8px; }
+  }
+</style>

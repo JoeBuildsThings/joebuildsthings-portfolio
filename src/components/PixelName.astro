@@ -1,0 +1,58 @@
+---
+// JOE drawn on a pixel grid. Each column settles in once on load, left to right.
+const glyphs: Record<string, string[]> = {
+  J: ['..####', '....##', '....##', '....##', '##..##', '##..##', '.####.'],
+  O: ['.####.', '##..##', '##..##', '##..##', '##..##', '##..##', '.####.'],
+  E: ['######', '##....', '##....', '#####.', '##....', '##....', '######'],
+};
+
+const word = 'JOE';
+const width = 6;
+const gap = 1;
+const cols = word.length * width + (word.length - 1) * gap;
+const px: { x: number; y: number; c: number }[] = [];
+
+[...word].forEach((ch, i) => {
+  const ox = i * (width + gap);
+  glyphs[ch].forEach((row, y) =>
+    [...row].forEach((v, x) => v === '#' && px.push({ x: ox + x, y, c: ox + x })),
+  );
+});
+---
+
+<svg
+  class="pixel-name"
+  viewBox={`0 0 ${cols} 7`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  {px.map((p) => <rect class={`c${p.c}`} x={p.x + 0.03} y={p.y + 0.03} width="0.94" height="0.94" />)}
+</svg>
+
+<style>
+  .pixel-name {
+    width: 100%;
+    height: auto;
+    fill: var(--ink);
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    rect {
+      transform-box: fill-box;
+      animation: settle 380ms var(--ease-out) both;
+    }
+    .c0 { animation-delay: 80ms; } .c1 { animation-delay: 98ms; } .c2 { animation-delay: 116ms; }
+    .c3 { animation-delay: 134ms; } .c4 { animation-delay: 152ms; } .c5 { animation-delay: 170ms; }
+    .c7 { animation-delay: 206ms; } .c8 { animation-delay: 224ms; } .c9 { animation-delay: 242ms; }
+    .c10 { animation-delay: 260ms; } .c11 { animation-delay: 278ms; } .c12 { animation-delay: 296ms; }
+    .c14 { animation-delay: 332ms; } .c15 { animation-delay: 350ms; } .c16 { animation-delay: 368ms; }
+    .c17 { animation-delay: 386ms; } .c18 { animation-delay: 404ms; } .c19 { animation-delay: 422ms; }
+  }
+
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(-160%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
