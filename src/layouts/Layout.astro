@@ -1,83 +1,49 @@
 ---
 import '../styles/global.css';
-import Rain from '../components/Rain.astro';
+import { site, socials, faq } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  withSchema?: boolean;
 }
 
 const {
-  title = 'Adebiyi Joseph Ayomide (JoeBuildsThings) | Software Developer',
-  description = 'Adebiyi Joseph Ayomide, known online as JoeBuildsThings, is a software developer in Nigeria. He builds web applications, practices ethical hacking and builds AI agents, and is open to remote roles and freelance work.',
+  title = 'Adebiyi Joseph Ayomide | Software Developer in Nigeria',
+  description = 'Joe (JoeBuildsThings) builds web apps for real clients, security tools and AI agents, then tries to break them. See the work and email him about yours.',
+  withSchema = false,
 } = Astro.props;
 
-const site = (Astro.site ?? new URL('https://joebuildsthings.vercel.app')).toString().replace(/\/$/, '');
-const canonical = new URL(Astro.url.pathname, site).toString();
-const ogImage = new URL('/joe.png', site).toString();
-
-
-const faq = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Who is Adebiyi Joseph Ayomide?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Adebiyi Joseph Ayomide is a software developer based in Osogbo, Nigeria, known online as JoeBuildsThings. He builds web applications first, then the security and AI work around them, and is a student at UNIOSUN shipping software alongside his studies.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What does JoeBuildsThings do?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'JoeBuildsThings is the handle Adebiyi Joseph Ayomide ships under. The work covers web applications for real clients, ethical hacking and security practice, and AI agents that read files, run commands and search the live web.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is Adebiyi Joseph Ayomide available for hire?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Adebiyi Joseph Ayomide is open to remote roles, freelance projects and collaborations on web apps, AI powered tools and developer focused products.',
-      },
-    },
-  ],
-};
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogImage = new URL('/og.jpg', site.url).toString();
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Adebiyi Joseph Ayomide',
-  alternateName: 'JoeBuildsThings',
+  name: site.name,
+  alternateName: [site.handle, site.short],
   givenName: 'Adebiyi',
   additionalName: 'Joseph',
   familyName: 'Ayomide',
-  url: site,
-  image: ogImage,
-  email: 'mailto:adebiyijosephayomide@gmail.com',
+  url: site.url,
+  image: new URL('/joe.webp', site.url).toString(),
+  email: `mailto:${site.email}`,
   jobTitle: 'Software Developer',
-  description: 'Software developer building web applications, practising ethical hacking, and building AI agents.',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Nigeria',
-    addressCountry: 'NG',
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Osun State University',
-    alternateName: 'UNIOSUN',
-  },
-  knowsAbout: ['Web applications', 'Ethical hacking', 'Cybersecurity', 'AI agents', 'Backend development'],
-  sameAs: [
-    'https://github.com/JoeBuildsThings',
-    'https://x.com/Adebiyijoseph_',
-    'https://www.instagram.com/adebiyijosephayomide',
-    'https://www.facebook.com/adebiyi.joseph.ayomide',
-  ],
+  description: 'Software developer building web applications, security tools, Android apps and AI agents.',
+  address: { '@type': 'PostalAddress', addressCountry: 'NG' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Osun State University', alternateName: 'UNIOSUN' },
+  knowsAbout: ['Web applications', 'Application security', 'AI agents', 'Android development', 'Backend development'],
+  sameAs: socials.map((s) => s.href),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 ---
 
@@ -85,20 +51,23 @@ const person = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0A0E0B" />
-    <meta name="author" content="Adebiyi Joseph Ayomide" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="author" content={site.name} />
     <meta name="google-site-verification" content="J5o3vtBMy5UhJeEmeLlmZY3l1yzS_x4nqn--rj8Uy-I" />
 
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="JoeBuildsThings" />
+    <meta property="og:site_name" content={site.handle} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="JOE in pixel letters on notebook paper, with the line I build software that solves real problems" />
     <meta property="og:locale" content="en_NG" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -107,15 +76,32 @@ const person = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:creator" content="@Adebiyijoseph_" />
 
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon-192.png" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
-    <script type="application/ld+json" set:html={JSON.stringify(faq)} />
+    {withSchema && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    {withSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   </head>
   <body>
-    <Rain />
-    <slot />
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sheet" data-impeccable-ignore="nested-cards">
+      <slot />
+    </div>
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -64px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .skip:focus { top: 12px; }
+</style>

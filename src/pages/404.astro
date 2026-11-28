@@ -1,69 +1,46 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PixelIcon from '../components/PixelIcon.astro';
 ---
 
 <Layout
-  title="Page not found | JoeBuildsThings"
-  description="That page does not exist. Head back to the homepage."
+  title="Page not found | JoeBuildsThings, Adebiyi Joseph Ayomide"
+  description="This page was torn out of the notebook. Head back to Joe's homepage to see the web apps, security tools and AI agents he builds."
 >
-  <main class="wrap">
-    <p class="code">404</p>
-    <h1>That page does not exist.</h1>
-    <p class="sub">
-      The path you followed leads nowhere. Head back to the homepage and pick a real one.
-    </p>
-    <a class="btn solid" href="/">Back to homepage</a>
+  <main id="main" class="lost wrap">
+    <h1><span class="hand">this page got torn out</span></h1>
+    <p class="code caps">Error 404</p>
+    <p class="sub">The link you followed points at nothing. The rest of the notebook is still here.</p>
+    <a class="btn" href="/">
+      <span class="icon"><PixelIcon name="home" size={14} /></span>
+      Back to the homepage
+    </a>
   </main>
 </Layout>
 
 <style>
-  .wrap {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 96px 20px;
+  .lost {
     display: grid;
-    gap: 20px;
+    justify-items: center;
     align-content: center;
-    min-height: 80vh;
+    gap: 20px;
+    min-height: 100svh;
+    text-align: center;
   }
 
   .code {
-    font-size: 14px;
-    letter-spacing: 0.2em;
-    color: var(--color-accent);
+    padding: 4px 10px;
+    background: var(--pink);
+    rotate: -3deg;
   }
 
-  h1 {
-    font-size: clamp(26px, 5vw, 40px);
-    font-weight: 700;
+  h1 .hand {
+    display: block;
+    font-size: clamp(40px, 10vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+    rotate: -1.5deg;
   }
 
-  .sub {
-    color: var(--color-muted);
-    font-size: 15px;
-    max-width: 46ch;
-  }
-
-  .btn {
-    justify-self: start;
-    margin-top: 8px;
-    display: inline-block;
-    font-size: 13px;
-    padding: 10px 16px;
-    border: 1px solid var(--color-line);
-    border-radius: 4px;
-    color: var(--color-ink);
-  }
-
-  .btn.solid {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: #06110A;
-    font-weight: 600;
-  }
-
-  .btn.solid:hover {
-    background: var(--color-accent-bright);
-    border-color: var(--color-accent-bright);
-  }
+  .sub { max-width: 36ch; color: var(--ink-2); font-size: 17px; }
 </style>

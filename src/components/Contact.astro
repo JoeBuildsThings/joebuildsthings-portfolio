@@ -1,0 +1,145 @@
+---
+import PixelIcon from './PixelIcon.astro';
+import BrandIcon from './BrandIcon.astro';
+import Doodle from './Doodle.astro';
+import { site, socials } from '../data/site';
+
+const tones = ['yellow', 'pink', 'green', 'blue'];
+---
+
+<section class="contact wrap" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">
+    <span class="hand big">Got something to build?</span>
+  </h2>
+  <p class="sub">Remote roles, freelance builds and collaborations. Send the scope and the deadline, I'll tell you straight if I'm the right fit.</p>
+
+  <a class="mail" href={`mailto:${site.email}?subject=Project%20for%20Joe`}>
+    <Doodle name="circle" class="ring" />
+    <span class="addr">{site.email}</span>
+  </a>
+
+  <a class="btn" href={`mailto:${site.email}?subject=Project%20for%20Joe`}>
+    <span class="icon"><PixelIcon name="mail" size={14} /></span>
+    Email me about your project
+  </a>
+
+  <ul class="elsewhere" aria-label="Find Joe elsewhere">
+    {socials.map((s, i) => (
+      <li>
+        <a class={`sticker s-${tones[i]}`} href={s.href} target="_blank" rel="noopener noreferrer">
+          <BrandIcon name={s.icon} size={15} />
+          <span>{s.label}</span>
+          <span class="sr-only">, {s.handle}, opens in a new tab</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<footer class="foot wrap">
+  <p>{site.name}</p>
+  <p class="caps">{site.handle} {new Date().getFullYear()}</p>
+  <a class="link top" href="#top">Back to top</a>
+</footer>
+
+<style>
+  .contact {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    padding-top: 80px;
+    padding-bottom: 96px;
+    text-align: center;
+  }
+
+  .big {
+    display: block;
+    font-size: clamp(42px, 11vw, 76px);
+    font-weight: 400;
+    line-height: 1;
+    rotate: -2deg;
+  }
+
+  .sub {
+    max-width: 44ch;
+    font-size: 17px;
+    color: var(--ink-2);
+  }
+
+  .mail {
+    position: relative;
+    padding: 20px 28px;
+    max-width: 100%;
+  }
+
+  :global(.ring) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--marker);
+  }
+
+  .addr {
+    position: relative;
+    font-weight: 600;
+    font-size: clamp(16px, 4.4vw, 26px);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :global(.ring) { transition: rotate 260ms var(--ease-out); }
+    .mail:hover :global(.ring) { rotate: -2deg; }
+  }
+
+  .elsewhere {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 2px 6px rgb(0 0 0 / 0.08);
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .s-yellow { background: var(--yellow); color: var(--ink); rotate: -2deg; }
+  .s-pink { background: var(--pink); color: var(--ink); rotate: 1.5deg; }
+  .s-green { background: var(--green-deep); color: #fff; rotate: -1deg; }
+  .s-blue { background: var(--blue); color: #fff; rotate: 2deg; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sticker:hover { transform: translateY(-2px); }
+  }
+
+  .sticker:active { transform: scale(0.97); }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+    border-top: 1px solid var(--hair);
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .foot .caps { font-size: 11px; }
+  .foot .top { color: var(--ink); }
+</style>

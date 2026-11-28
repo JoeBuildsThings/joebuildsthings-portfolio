@@ -1,0 +1,17 @@
+---
+import { siGithub, siX, siInstagram, siFacebook } from 'simple-icons';
+
+const icons = { github: siGithub, x: siX, instagram: siInstagram, facebook: siFacebook };
+
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+}
+
+const { name, size = 16 } = Astro.props;
+const icon = icons[name];
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <path d={icon.path} />
+</svg>
