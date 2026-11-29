@@ -88,6 +88,10 @@ const faqSchema = {
     <div class="sheet" data-impeccable-ignore="nested-cards">
       <slot />
     </div>
+    <script>
+      // iOS Safari only shows :active tap states when a touch listener exists.
+      document.addEventListener('touchstart', () => {}, { passive: true });
+    </script>
   </body>
 </html>
 

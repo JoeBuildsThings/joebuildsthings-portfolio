@@ -258,6 +258,28 @@ import { site } from '../data/site';
     }
   }
 
+  /* Touch: the same reactions hover gives on desktop */
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .sticker, .tag { transition: rotate 180ms var(--ease-out), scale 180ms var(--ease-out); }
+    .sticker:active, .tag:active { rotate: 0deg; scale: 0.96; }
+    :global(.spin) { transition: rotate 600ms var(--ease-out); }
+    .lede:active :global(.spin) { rotate: 90deg; }
+
+    @supports (animation-timeline: scroll()) {
+      .frame {
+        animation-name: lift-off;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70svh;
+      }
+    }
+  }
+
+  @keyframes lift-off {
+    to { rotate: -4deg; translate: 0 -12px; }
+  }
+
   @keyframes land {
     from { opacity: 0; scale: 0.9; rotate: 0deg; }
   }

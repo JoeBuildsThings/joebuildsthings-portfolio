@@ -315,6 +315,40 @@ import { projects, extras } from '../data/site';
     .extras { padding-inline: 40px; }
   }
 
+  .strip { transition: rotate 180ms var(--ease-out); }
+  .strip:active { rotate: 0deg; }
+  .extras a:active { background: var(--rule); }
+
+  /* Phones get the stack as scroll: printouts settle as they arrive, passed folders tuck back */
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .print {
+        animation-name: print-settle;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      .panel {
+        transform-origin: 50% 0;
+        animation-name: tuck;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 90%;
+      }
+    }
+  }
+
+  @keyframes print-settle {
+    from { rotate: -3deg; translate: 0 16px; }
+    to { rotate: 0deg; translate: 0 0; }
+  }
+
+  @keyframes tuck {
+    to { scale: 0.94; }
+  }
+
   /* The stack: each folder pins under the nav and the next one slides over it */
   @media (min-width: 960px) and (min-height: 720px) {
     .folder {
