@@ -11,7 +11,7 @@ const skillIcons = { 'Web apps': 'globe', Security: 'lock', 'AI agents': 'spark'
   <h2 id="about-title" class="label">what's up</h2>
 
   <div class="spread">
-    <figure class="polaroid p-left">
+    <figure class="polaroid p-left sway">
       <span class="tape t1"></span>
       <span class="tape blue t2"></span>
       <img src="/joe.webp" alt="Portrait of Adebiyi Joseph Ayomide in a suit and tie" width="400" height="400" loading="lazy" decoding="async" />
@@ -23,7 +23,7 @@ const skillIcons = { 'Web apps': 'globe', Security: 'lock', 'AI agents': 'spark'
       touch your files. I study at UNIOSUN and ship alongside it.
     </p>
 
-    <div class="postit">
+    <div class="postit sway">
       <span class="tape t3"></span>
       <h3 id="focus-title" class="hand">right now</h3>
       <ul>
@@ -34,7 +34,7 @@ const skillIcons = { 'Web apps': 'globe', Security: 'lock', 'AI agents': 'spark'
 
   <ul class="skills" aria-label="What I work on">
     {skills.map((s) => (
-      <li class="skill">
+      <li class="skill sway">
         <span class={`zig z-${s.tone}`}>{s.label}</span>
         <span class={`chip z-${s.tone}`} aria-hidden="true"><PixelIcon name={skillIcons[s.label]} size={16} /></span>
       </li>

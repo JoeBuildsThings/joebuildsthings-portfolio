@@ -69,7 +69,7 @@ import { projects, extras } from '../data/site';
 
             {p.visual.kind === 'readout' && (
               <ul class="labels" aria-label={`${p.name} at a glance`}>
-                {p.visual.items.map((item) => <li class="strip">{item}</li>)}
+                {p.visual.items.map((item) => <li class="strip sway">{item}</li>)}
               </ul>
             )}
           </div>
@@ -93,6 +93,20 @@ import { projects, extras } from '../data/site';
     </ul>
   </div>
 </section>
+
+<script>
+  // Pin each folder where it fits: under the nav, or lower if it is taller than the screen.
+  const folders = [...document.querySelectorAll<HTMLElement>('.folder')];
+  const nav = () => document.querySelector<HTMLElement>('.nav')?.offsetHeight ?? 56;
+  const place = () => {
+    const vh = window.innerHeight;
+    const top = nav() + 8;
+    for (const f of folders) f.style.setProperty('--stick', `${Math.min(top, vh - f.offsetHeight - 12)}px`);
+  };
+  place();
+  new ResizeObserver(place).observe(document.querySelector('.stack')!);
+  window.addEventListener('resize', place);
+</script>
 
 <style>
   .work {
@@ -349,7 +363,7 @@ import { projects, extras } from '../data/site';
   .strip:active { rotate: 0deg; }
   .extras a:active { background: var(--rule); }
 
-  /* Phones get the stack as scroll: printouts settle as they arrive, passed folders tuck back */
+  /* Phones: printouts settle as they scroll in */
   @media (hover: none) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .print {
@@ -359,14 +373,6 @@ import { projects, extras } from '../data/site';
         animation-timeline: view();
         animation-range: entry 10% cover 45%;
       }
-      .panel {
-        transform-origin: 50% 0;
-        animation-name: tuck;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 90%;
-      }
     }
   }
 
@@ -375,16 +381,16 @@ import { projects, extras } from '../data/site';
     to { rotate: 0deg; translate: 0 0; }
   }
 
-  @keyframes tuck {
-    to { scale: 0.94; }
+  /* The stack, on every screen: each folder pins and the next one slides over it.
+     A folder taller than the screen pins once its bottom is in view (--stick is set by the script below),
+     so nothing in it is ever hidden. */
+  .folder {
+    position: sticky;
+    top: var(--stick, calc(var(--nav-h) + 8px));
   }
+  .folder:not(:last-child) { margin-bottom: 14vh; }
 
-  /* The stack: each folder pins under the nav and the next one slides over it */
   @media (min-width: 960px) and (min-height: 720px) {
-    .folder {
-      position: sticky;
-      top: calc(var(--nav-h) + 12px);
-    }
     .folder:not(:last-child) { margin-bottom: 28vh; }
     .panel {
       height: min(560px, calc(100svh - var(--nav-h) - 72px));

@@ -219,6 +219,27 @@ p { text-wrap: pretty; }
   .link:hover::after { transform: scaleX(0.35); }
 }
 
+/* Shared: paper bits sway as they scroll by on touch screens, the phone version of the desktop hover wiggle.
+   Uses transform, so each item's own tilt (the rotate property) stays underneath. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sway {
+      animation-name: sway;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .sway:nth-child(even) { animation-direction: reverse; }
+  }
+}
+
+@keyframes sway {
+  0% { transform: rotate(-3deg) translateY(6px); }
+  50% { transform: rotate(1.5deg) translateY(0); }
+  100% { transform: rotate(-1deg) translateY(-4px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
