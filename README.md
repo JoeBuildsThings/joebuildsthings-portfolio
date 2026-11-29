@@ -1,34 +1,30 @@
-# JoeBuildsThings Portfolio
+# joebuildsthings.vercel.app
 
-Personal portfolio for Adebiyi Joseph Ayomide, software developer in Nigeria. A builder's notebook: ruled paper, a pixel name, taped printouts of real product screens.
+My portfolio. Web apps for real clients, security tools, Android apps and AI agents, laid out like a builder's notebook.
 
-Live site: https://joebuildsthings.vercel.app
+**Live:** https://joebuildsthings.vercel.app
 
-## Stack
-* Astro, static output, zero client JavaScript
-* Plain scoped CSS with design tokens, see `DESIGN.md`
-* Self hosted fonts: Schibsted Grotesk, Gochi Hand, IBM Plex Mono
-* Vercel hosting with a strict CSP and security headers in `vercel.json`
-* GitHub Actions: build, dependency audit, CSP guard and a design slop check
+## What's inside
+* **Zero JavaScript shipped.** Pure HTML and CSS, so the page is fast on a cheap phone and a slow network
+* **Locked down.** Strict Content Security Policy, HSTS and clickjacking protection on every response
+* **Checked on every push.** CI builds the site, audits dependencies and fails on source maps or inline scripts
 
-## Run it
+## Built with
+Astro, hand written CSS, self hosted fonts, Vercel, GitHub Actions.
+
+## Run it locally
 ```bash
 npm ci
 npm run dev
 ```
 
-## Where things live
-| Path | What |
+## Where to change things
+| Change | File |
 |---|---|
-| `src/data/site.ts` | Every fact on the page: projects, links, FAQ |
-| `src/components/` | Nav, Hero, PixelName, About, Work, Faq, Contact |
-| `src/styles/global.css` | Tokens and shared pieces |
-| `public/work/` | Project screenshots |
-| `PRODUCT.md` | Who the site is for and what it must prove |
-| `DESIGN.md` | Reference teardown, direction, tokens, waivers |
+| Projects, links, FAQ, contact | `src/data/site.ts` |
+| A section of the page | `src/components/` |
+| Colors, fonts, spacing | `src/styles/global.css` |
+| Project screenshots | `public/work/` |
 
-## Design skills
-The agent skills this site was built with are pinned in `scripts/install-skills.sh`:
-```bash
-bash scripts/install-skills.sh
-```
+## Contact
+Open to remote roles and freelance work. Details on the [site](https://joebuildsthings.vercel.app/#contact) or [GitHub](https://github.com/JoeBuildsThings).
