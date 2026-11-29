@@ -56,6 +56,17 @@ import { projects, extras } from '../data/site';
               </figure>
             )}
 
+            {p.visual.kind === 'phones' && (
+              <div class="phones">
+                {p.visual.shots.map((s, n) => (
+                  <figure class={`print phone ph${n + 1}`}>
+                    <span class="tape t-a"></span>
+                    <img src={s.src} alt={s.alt} width="360" height="800" loading="lazy" decoding="async" />
+                  </figure>
+                ))}
+              </div>
+            )}
+
             {p.visual.kind === 'readout' && (
               <ul class="labels" aria-label={`${p.name} at a glance`}>
                 {p.visual.items.map((item) => <li class="strip">{item}</li>)}
@@ -233,6 +244,25 @@ import { projects, extras } from '../data/site';
   @media (hover: hover) and (pointer: fine) {
     .panel:hover .print { rotate: 0deg; translate: 0 -2px; }
   }
+
+  /* Phone screenshots, printed and taped side by side */
+  .phones {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .phone {
+    width: min(44%, 210px);
+    padding: 6px;
+    border-radius: 16px;
+  }
+
+  .phone img { max-height: none; border-radius: 11px; }
+  .phone .t-a { left: 30%; }
+  .ph1 { rotate: -3deg; }
+  .ph2 { rotate: 2.5deg; margin-top: 36px; }
 
   /* Label maker strips for apps without screenshots yet */
   .labels {
