@@ -4,7 +4,7 @@ import BrandIcon from './BrandIcon.astro';
 import Doodle from './Doodle.astro';
 import { site, socials } from '../data/site';
 
-const tones = ['yellow', 'pink', 'green', 'blue'];
+const tones = ['yellow', 'blue', 'pink', 'green', 'cream'];
 ---
 
 <section class="contact wrap" id="contact" aria-labelledby="contact-title">
@@ -120,6 +120,7 @@ const tones = ['yellow', 'pink', 'green', 'blue'];
   .s-pink { background: var(--pink); color: var(--ink); rotate: 1.5deg; }
   .s-green { background: var(--green-deep); color: #fff; rotate: -1deg; }
   .s-blue { background: var(--blue); color: #fff; rotate: 2deg; }
+  .s-cream { background: var(--cream); color: var(--ink); rotate: -1.5deg; }
 
   @media (hover: hover) and (pointer: fine) {
     .sticker:hover { transform: translateY(-2px); }

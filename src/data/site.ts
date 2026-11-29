@@ -9,10 +9,11 @@ export const site = {
   status: 'Open to remote roles and freelance work',
 };
 
-export type Social = { label: string; href: string; icon: 'github' | 'x' | 'instagram' | 'facebook'; handle: string };
+export type Social = { label: string; href: string; icon: 'github' | 'linkedin' | 'x' | 'instagram' | 'facebook'; handle: string };
 
 export const socials: Social[] = [
   { label: 'GitHub', href: 'https://github.com/JoeBuildsThings', icon: 'github', handle: 'JoeBuildsThings' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/joseph-ayomide-adebiyi-5bb66844b1/', icon: 'linkedin', handle: 'joseph-ayomide-adebiyi' },
   { label: 'X', href: 'https://x.com/Adebiyijoseph_', icon: 'x', handle: 'Adebiyijoseph_' },
   { label: 'Instagram', href: 'https://www.instagram.com/adebiyijosephayomide', icon: 'instagram', handle: 'adebiyijosephayomide' },
   { label: 'Facebook', href: 'https://www.facebook.com/adebiyi.joseph.ayomide', icon: 'facebook', handle: 'adebiyi.joseph.ayomide' },

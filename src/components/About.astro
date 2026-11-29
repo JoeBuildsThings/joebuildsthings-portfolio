@@ -179,6 +179,15 @@ const skillIcons = { 'Web apps': 'globe', Security: 'lock', 'AI agents': 'spark'
   .skill:nth-child(odd) { rotate: -1.5deg; }
   .skill:nth-child(even) { rotate: 1.5deg; }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .polaroid, .postit, .skill { transition: rotate 200ms var(--ease-out), scale 200ms var(--ease-out); }
+    .polaroid:active, .postit:active, .skill:active { rotate: 0deg; scale: 0.98; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .polaroid:hover, .postit:hover, .skill:hover { rotate: 0deg; }
+    }
+  }
+
   @media (min-width: 900px) {
     .about { padding-top: 96px; padding-bottom: 72px; gap: 40px; }
     .margin-note { top: 40px; left: 64px; font-size: 19px; }
