@@ -33,7 +33,8 @@ export type Project = {
   visual:
     | { kind: 'shot'; desktop: string; phone: string; alt: string }
     | { kind: 'svg'; src: string; alt: string }
-    | { kind: 'readout'; items: string[] };
+    | { kind: 'readout'; items: string[] }
+    | { kind: 'phones'; shots: { src: string; alt: string }[] };
 };
 
 export const projects: Project[] = [
@@ -136,7 +137,13 @@ export const projects: Project[] = [
       { label: 'Source', href: 'https://github.com/JoeBuildsThings/frost-music-player' },
     ],
     tone: 'green',
-    visual: { kind: 'readout', items: ['2 MB', 'Offline first', 'Equalizer', 'Sleep timer', '0 trackers'] },
+    visual: {
+      kind: 'phones',
+      shots: [
+        { src: '/work/frost-player.webp', alt: 'Frost now playing screen with album art, a progress bar, playback controls, favorite, sleep timer and speed buttons' },
+        { src: '/work/frost-library.webp', alt: 'Frost song library listing 252 songs on the phone, with a mini player and tabs for songs, albums, artists, folders and playlists' },
+      ],
+    },
   },
 ];
 
