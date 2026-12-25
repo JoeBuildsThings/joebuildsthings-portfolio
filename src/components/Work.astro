@@ -1,11 +1,12 @@
 ---
 import PixelIcon from './PixelIcon.astro';
+import Doodle from './Doodle.astro';
 import { projects, extras } from '../data/site';
 ---
 
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="head wrap">
-    <h2 id="work-title">Things I shipped</h2>
+    <h2 id="work-title">Things I shipped<Doodle name="underline" class="under draw" /></h2>
     <p class="aside hand">live, in use, or one keypress away</p>
   </div>
 
@@ -37,6 +38,8 @@ import { projects, extras } from '../data/site';
           </div>
 
           <div class={`visual v-${p.visual.kind}`}>
+            <div class="flipper" id={`flip-${p.slug}`}>
+            <div class="face front">
             {p.visual.kind === 'shot' && (
               <figure class="print">
                 <span class="tape t-a"></span>
@@ -48,11 +51,11 @@ import { projects, extras } from '../data/site';
               </figure>
             )}
 
-            {p.visual.kind === 'svg' && (
+            {p.visual.kind === 'clip' && (
               <figure class="print dark">
                 <span class="tape t-a"></span>
                 <span class="tape blue t-b"></span>
-                <img src={p.visual.src} alt={p.visual.alt} width="900" height="490" loading="lazy" decoding="async" />
+                <video src={p.visual.src} poster={p.visual.poster} aria-label={p.visual.alt} width="960" height="758" muted loop playsinline preload="none"></video>
               </figure>
             )}
 
@@ -72,6 +75,20 @@ import { projects, extras } from '../data/site';
                 {p.visual.items.map((item) => <li class="strip sway">{item}</li>)}
               </ul>
             )}
+            </div>
+            <div class="face back" inert>
+              <span class="tape t-a"></span>
+              <p class="k hand">how it works</p>
+              <p>{p.how}</p>
+            </div>
+            </div>
+            <div class="acts">
+            {p.visual.kind === 'clip' && <button class="act hand" type="button" id="clip-toggle">play it</button>}
+            <button class="turn act hand" type="button" aria-expanded="false" aria-controls={`flip-${p.slug}`}>
+              <span class="turn-t">turn it over</span><span class="sr-only"> to read how {p.name} works</span>
+              <PixelIcon name="turn" size={14} />
+            </button>
+            </div>
           </div>
         </article>
       </li>
@@ -106,6 +123,29 @@ import { projects, extras } from '../data/site';
   place();
   new ResizeObserver(place).observe(document.querySelector('.stack')!);
   window.addEventListener('resize', place);
+
+  // Every picture has notes on the back.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.turn')) {
+    btn.addEventListener('click', () => {
+      const card = document.getElementById(btn.getAttribute('aria-controls')!)!;
+      const open = card.classList.toggle('over');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('.turn-t')!.textContent = open ? 'turn it back' : 'turn it over';
+      card.querySelector<HTMLElement>('.front')!.inert = open;
+      card.querySelector<HTMLElement>('.back')!.inert = !open;
+    });
+  }
+
+  // The recording plays only while it is on screen, and never by itself when motion is reduced.
+  const clip = document.querySelector<HTMLVideoElement>('.v-clip video');
+  const toggle = document.getElementById('clip-toggle');
+  if (clip && toggle) {
+    let held = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clip.addEventListener('play', () => { toggle.textContent = 'pause it'; });
+    clip.addEventListener('pause', () => { toggle.textContent = 'play it'; });
+    toggle.addEventListener('click', () => { held = !clip.paused; clip.paused ? clip.play().catch(() => {}) : clip.pause(); });
+    new IntersectionObserver(([e]) => { e.isIntersecting && !held ? clip.play().catch(() => {}) : e.isIntersecting || clip.pause(); }, { threshold: 0.4 }).observe(clip);
+  }
 </script>
 
 <style>
@@ -123,6 +163,7 @@ import { projects, extras } from '../data/site';
   }
 
   h2 {
+    position: relative;
     font-size: clamp(30px, 7vw, 48px);
     font-weight: 600;
     letter-spacing: -0.025em;
@@ -159,8 +200,9 @@ import { projects, extras } from '../data/site';
   }
 
   .stack { --step: 22%; }
-  .f1 { --i: 0; } .f2 { --i: 1; } .f3 { --i: 2; } .f4 { --i: 0.5; } .f5 { --i: 1.5; }
+  .f1 { --i: 0; } .f2 { --i: 1; } .f3 { --i: 2; } .f4 { --i: 0.5; } .f5 { --i: 1.5; } .f6 { --i: 2.4; }
 
+  .tone-mint { --bg: var(--mint); --fg: var(--ink); --meta: var(--ink); }
   .tone-ink { --bg: var(--panel-ink); --fg: var(--paper); --meta: var(--yellow); }
   .tone-yellow { --bg: var(--yellow); --fg: var(--ink); --meta: var(--ink); }
   .tone-blue { --bg: var(--blue); --fg: #fff; --meta: #fff; }
@@ -250,7 +292,63 @@ import { projects, extras } from '../data/site';
     object-position: top;
   }
 
-  .print.dark img { border-radius: 12px; }
+  .print.dark video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    aspect-ratio: 960 / 758;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  /* Turning a print over */
+  .visual { perspective: 1400px; }
+  .flipper {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 620ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .flipper.over { transform: rotateY(180deg); }
+  .face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .front { align-self: center; }
+
+  .back {
+    transform: rotateY(180deg);
+    align-self: center;
+    position: relative;
+    padding: 32px 28px 36px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.5;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.18), 0 12px 28px rgb(0 0 0 / 0.16);
+  }
+  .back .k { font-size: 26px; line-height: 1.1; color: var(--marker-text); }
+  .back p:not(.k) { margin-top: 10px; }
+
+  .acts { position: relative; z-index: 2; display: flex; justify-content: center; gap: 8px 20px; margin-top: 24px; }
+
+  .act {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 21px;
+    cursor: pointer;
+    touch-action: manipulation;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .turn :global(svg) { transition: rotate 420ms var(--ease-out); }
+  .turn[aria-expanded='true'] :global(svg) { rotate: 180deg; }
+  .act:active { scale: 0.97; }
 
   .t-a { top: -11px; left: 12%; rotate: -6deg; }
   .t-b { top: -10px; right: 10%; rotate: 5deg; }
@@ -345,7 +443,7 @@ import { projects, extras } from '../data/site';
 
   @media (min-width: 960px) {
     .work { padding-top: 48px; }
-    .f4 { --i: 3; } .f5 { --i: 4; }
+    .f4 { --i: 3; } .f5 { --i: 4; } .f6 { --i: 5; }
     .head { padding-inline: 40px; }
     .stack { padding-inline: 40px; --step: 14%; }
     .folder + .folder { margin-top: 0; }
@@ -357,6 +455,13 @@ import { projects, extras } from '../data/site';
       min-height: 480px;
     }
     .extras { padding-inline: 40px; }
+  }
+
+  @media (min-width: 960px) {
+    .print img { max-height: 360px; }
+    .phone { width: 172px; }
+    .phone img { max-height: none; }
+    .ph2 { margin-top: 20px; }
   }
 
   .strip { transition: rotate 180ms var(--ease-out); }

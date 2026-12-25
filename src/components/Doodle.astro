@@ -1,7 +1,7 @@
 ---
 // Hand drawn marks that replace the emoji in the reference.
 interface Props {
-  name: 'target' | 'asterisk' | 'squiggle' | 'arrow-left' | 'arrow-right' | 'curve' | 'circle';
+  name: 'target' | 'asterisk' | 'squiggle' | 'arrow-left' | 'arrow-right' | 'curve' | 'circle' | 'underline';
   class?: string;
 }
 
@@ -54,6 +54,12 @@ const { name, class: className } = Astro.props;
   </svg>
 )}
 
+{name === 'underline' && (
+  <svg class={className} viewBox="0 0 300 16" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+    <path pathLength="1" d="M3 9C60 3 150 2 296 6C220 7 130 9 70 14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+  </svg>
+)}
+
 {name === 'curve' && (
   <svg class={className} viewBox="0 0 1000 40" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
     <path d="M0 38C220 6 420 2 520 2s330 8 480 36" stroke="#8e8d88" stroke-width="1.5" vector-effect="non-scaling-stroke" />
@@ -62,6 +68,6 @@ const { name, class: className } = Astro.props;
 
 {name === 'circle' && (
   <svg class={className} viewBox="0 0 200 80" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
-    <path d="M30 10C90-2 190 4 194 36S120 78 70 74 4 58 8 36 60 6 120 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path pathLength="1" d="M30 10C90-2 190 4 194 36S120 78 70 74 4 58 8 36 60 6 120 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
   </svg>
 )}

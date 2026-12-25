@@ -32,15 +32,48 @@ const skillIcons = { 'Web apps': 'globe', Security: 'lock', 'AI agents': 'spark'
     </div>
   </div>
 
-  <ul class="skills" aria-label="What I work on">
-    {skills.map((s) => (
-      <li class="skill sway">
-        <span class={`zig z-${s.tone}`}>{s.label}</span>
-        <span class={`chip z-${s.tone}`} aria-hidden="true"><PixelIcon name={skillIcons[s.label]} size={16} /></span>
-      </li>
-    ))}
-  </ul>
+  <div class="skillset">
+    <div class="skills" role="tablist" aria-label="What I work on">
+      {skills.map((s, i) => (
+        <button class="skill" role="tab" type="button" id={`tab-${i}`} aria-controls="skill-note" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-note={s.note}>
+          <span class={`zig z-${s.tone}`}>{s.label}</span>
+          <span class={`chip z-${s.tone}`} aria-hidden="true"><PixelIcon name={skillIcons[s.label]} size={16} /></span>
+        </button>
+      ))}
+    </div>
+    <div class="scrap" id="skill-note" role="tabpanel" aria-labelledby="tab-0">
+      <span class="tape t4"></span>
+      <p>{skills[0].note}</p>
+    </div>
+  </div>
 </section>
+
+<script>
+  // Tap a tag and the scrap below it changes to the proof for that skill.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.skill')];
+  const scrap = document.getElementById('skill-note')!;
+  const text = scrap.querySelector('p')!;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pick = (t: HTMLButtonElement) => {
+    for (const x of tabs) {
+      x.setAttribute('aria-selected', String(x === t));
+      x.tabIndex = x === t ? 0 : -1;
+    }
+    scrap.setAttribute('aria-labelledby', t.id);
+    text.textContent = t.dataset.note ?? '';
+    if (!calm) scrap.animate([{ transform: 'translateY(-14px) rotate(-2.5deg)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      next.focus();
+      pick(next);
+    });
+  });
+</script>
 
 <style>
   .about {
@@ -142,11 +175,41 @@ const skillIcons = { 'Web apps': 'globe', Security: 'lock', 'AI agents': 'spark'
     justify-content: center;
     gap: 16px 20px;
     max-width: 720px;
-    list-style: none;
-    padding: 0;
   }
 
-  .skill { display: flex; align-items: center; gap: 8px; }
+  .skillset { display: grid; justify-items: center; gap: 28px; width: 100%; }
+
+  .skill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 0 9px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    border-bottom: 3px solid transparent;
+  }
+
+  .skill[aria-selected='true'] { border-bottom-color: var(--ink); }
+
+  .scrap {
+    position: relative;
+    width: min(400px, 100%);
+    min-height: 76px;
+    display: grid;
+    align-items: center;
+    padding: 20px 24px;
+    background: #fff;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 8px 20px rgb(0 0 0 / 0.08);
+  }
+
+  .t4 { top: -11px; left: calc(50% - 36px); rotate: -2deg; }
 
   .zig,
   .chip {

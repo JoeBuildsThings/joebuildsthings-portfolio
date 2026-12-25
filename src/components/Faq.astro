@@ -1,9 +1,10 @@
 ---
+import Doodle from './Doodle.astro';
 import { faq } from '../data/site';
 ---
 
 <section class="faq wrap" id="faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">Questions people actually ask</h2>
+  <h2 id="faq-title">Questions people actually ask<Doodle name="underline" class="under draw" /></h2>
   <div class="qa">
     {faq.map((item) => (
       <details>
@@ -26,12 +27,14 @@ import { faq } from '../data/site';
   }
 
   h2 {
+    position: relative;
+    width: fit-content;
     font-size: clamp(26px, 6vw, 38px);
     font-weight: 600;
     letter-spacing: -0.02em;
   }
 
-  .qa { margin-top: 24px; border-top: 1.5px solid var(--ink); }
+  .qa { margin-top: 36px; border-top: 1.5px solid var(--ink); }
 
   details { border-bottom: 1px solid var(--hair); }
 
@@ -71,6 +74,11 @@ import { faq } from '../data/site';
 
   .toggle::after { rotate: 90deg; }
   details[open] .toggle::after { rotate: 0deg; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] p { animation: open 220ms var(--ease-out); }
+  }
+  @keyframes open { from { transform: translateY(-8px); } }
 
   details p {
     max-width: 62ch;

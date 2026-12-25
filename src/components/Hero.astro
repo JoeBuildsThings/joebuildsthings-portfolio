@@ -22,7 +22,8 @@ import { site } from '../data/site';
         <span class="sr-only">Joe. {site.role} in {site.country}. Ships for clients, and breaks it on purpose.</span>
       </h1>
       <span class="sticker s1 enter" aria-hidden="true">ships for clients</span>
-      <span class="sticker s2 enter" aria-hidden="true">breaks it on purpose</span>
+      <button class="sticker s2 enter" type="button" id="break" aria-label="Break the name, then watch it fix itself">breaks it on purpose</button>
+      <span class="try hand enter" aria-hidden="true">tap it<Doodle name="arrow-left" class="try-arrow" /></span>
     </div>
 
     <div class="tags" aria-hidden="true">
@@ -51,6 +52,55 @@ import { site } from '../data/site';
 
   <Doodle name="curve" class="curve" />
 </section>
+
+<script>
+  // "Breaks it on purpose", literally: the pixels fall out of the frame, then climb back into place.
+  const btn = document.getElementById('break') as HTMLButtonElement | null;
+  const rects = [...document.querySelectorAll<SVGRectElement>('.pixel-name rect')];
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+
+  btn?.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    const label = btn.textContent;
+    btn.textContent = 'and fixes it';
+    if (calm) {
+      await new Promise((r) => setTimeout(r, 1600));
+    } else {
+      const height = new Map<number, number>();
+      const jobs = [...rects]
+        .sort((a, b) => b.y.baseVal.value - a.y.baseVal.value)
+        .map((r) => {
+          const x = r.x.baseVal.value;
+          const y = r.y.baseVal.value;
+          // Land in a loose heap: pick a nearby column and sit on whatever is already there.
+          const col = Math.max(0, Math.min(19, Math.round(x + (Math.random() - 0.5) * 7)));
+          const level = height.get(col) ?? 0;
+          height.set(col, level + 1);
+          const dx = (col - x) * 100;
+          const dy = (6 - level * 0.82 - y) * 100;
+          const spin = (Math.random() - 0.5) * 240;
+          const out = `translate(${dx}%, ${dy}%) rotate(${spin}deg)`;
+          const hop = `translate(${dx}%, ${dy - 45}%) rotate(${spin * 0.92}deg)`;
+          return r.animate(
+            [
+              { transform: 'none', offset: 0, easing: 'cubic-bezier(0.55, 0, 0.9, 0.5)' },
+              { transform: out, offset: 0.24, easing: 'ease-out' },
+              { transform: hop, offset: 0.29, easing: 'ease-in' },
+              { transform: out, offset: 0.34 },
+              { transform: out, offset: 0.62, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+              { transform: 'none', offset: 1 },
+            ],
+            { duration: 2300, delay: Math.random() * 160 + x * 12 },
+          ).finished;
+        });
+      await Promise.allSettled(jobs);
+    }
+    btn.textContent = label;
+    busy = false;
+  });
+</script>
 
 <style>
   .hero {
@@ -129,6 +179,23 @@ import { site } from '../data/site';
     box-shadow: 0 1px 0 rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.08);
     rotate: var(--r);
   }
+
+  button.sticker { border: 0; cursor: pointer; touch-action: manipulation; }
+  button.sticker::after { content: ''; position: absolute; inset: -10px; }
+
+  .try {
+    position: absolute;
+    z-index: 3;
+    top: -58px;
+    right: -14px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--marker-text);
+    white-space: nowrap;
+    rotate: 3deg;
+  }
+
+  :global(.try-arrow) { position: absolute; top: 16px; right: 12px; width: 20px; }
 
   .s1 { --r: -5deg; top: -16px; left: -14px; background: var(--mint); }
   .s2 { --r: 4deg; top: -14px; right: -12px; background: var(--cream); }
@@ -227,6 +294,7 @@ import { site } from '../data/site';
     .sticker { font-size: 11px; }
     .s1 { top: -12px; left: -96px; }
     .s2 { top: -8px; right: -104px; }
+    .try { top: -52px; right: -108px; font-size: 20px; }
     .tags { position: absolute; inset: auto -120px 34px; width: auto; }
     .tag { font-size: 19px; }
     .t-yellow :global(.arrow) { left: 78%; }
@@ -249,6 +317,7 @@ import { site } from '../data/site';
     .s2 { animation-delay: 580ms; }
     .t-yellow { animation-delay: 660ms; }
     .t-mint { animation-delay: 720ms; }
+    .try { animation-delay: 1200ms; }
 
     @media (hover: hover) and (pointer: fine) {
       .sticker, .tag { transition: rotate 200ms var(--ease-out); }
