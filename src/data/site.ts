@@ -29,10 +29,11 @@ export type Project = {
   proof: string[];
   stack: string;
   links: Link[];
-  tone: 'ink' | 'yellow' | 'blue' | 'pink' | 'green';
+  how: string;
+  tone: 'mint' | 'ink' | 'yellow' | 'blue' | 'pink' | 'green';
   visual:
     | { kind: 'shot'; desktop: string; phone: string; alt: string }
-    | { kind: 'svg'; src: string; alt: string }
+    | { kind: 'clip'; src: string; poster: string; alt: string }
     | { kind: 'readout'; items: string[] }
     | { kind: 'phones'; shots: { src: string; alt: string }[] };
 };
@@ -40,6 +41,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'synsorempire',
+    how: 'Pick an item, tap order, and WhatsApp opens with the item code already typed in. The owner knows exactly which one you want.',
     name: 'Synsorempire',
     status: 'Client work, live',
     pitch: 'A fashion store for a paying client in Ibadan. Customers browse, then order on WhatsApp in one tap.',
@@ -62,7 +64,32 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'hintly',
+    how: 'Share your link. Someone writes, and it lands in your inbox with no name on it. Nobody else can open that inbox.',
+    name: 'Hintly',
+    status: 'Web app, live',
+    pitch: 'An anonymous messaging app. Share one link, people write to you, and they never need an account.',
+    proof: [
+      'Private inboxes, locked with row level security',
+      'No sender identity is stored with a message',
+      'Spam limits enforced inside the database',
+    ],
+    stack: 'Next.js, Supabase, Postgres, Vercel',
+    links: [
+      { label: 'Open Hintly', href: 'https://hintlyanonymous.vercel.app' },
+      { label: 'Source', href: 'https://github.com/JoeBuildsThings/Hintly' },
+    ],
+    tone: 'mint',
+    visual: {
+      kind: 'shot',
+      desktop: '/work/hintly.webp',
+      phone: '/work/hintly-phone.webp',
+      alt: 'Hintly homepage with an example note whose sender is crossed out',
+    },
+  },
+  {
     slug: 'netrecon',
+    how: 'Type a domain. It looks the address up once, refuses private ones, then reads everything from that one address.',
     name: 'NetRecon',
     status: 'Security tool, live',
     pitch: 'Point it at a domain and see its DNS, TLS, headers, open ports and where it is hosted, on a 3D globe.',
@@ -81,30 +108,33 @@ export const projects: Project[] = [
       kind: 'shot',
       desktop: '/work/netrecon.webp',
       phone: '/work/netrecon-phone.webp',
-      alt: 'NetRecon workbench with a scan bar, a 3D globe of the hosting location and an empty findings panel',
+      alt: 'NetRecon report showing a header grade of A+, 100 out of 100',
     },
   },
   {
     slug: 'joebot',
+    how: 'Tell it the problem. It finds the code, shows you the change and waits for your y. Changed your mind? /undo puts it back.',
     name: 'JOEBOT',
     status: 'AI agent, in development',
     pitch: 'A terminal AI agent that reads your code, runs commands and searches the web, and asks before it changes anything.',
     proof: [
       'Writes and shell commands wait on an approval card and a real keypress',
-      'Falls back across Puter, Groq, OpenRouter and Gemini when one hits a limit',
+      'Falls back to another model when one is busy',
       'File sandbox blocks .env, .ssh and .git',
     ],
     stack: 'Node.js, Ink',
     links: [{ label: 'Source', href: 'https://github.com/JoeBuildsThings/joebot' }],
     tone: 'blue',
     visual: {
-      kind: 'svg',
-      src: '/work/joebot-demo.svg',
-      alt: 'Illustrated JOEBOT session listing files, then showing an approval card before a file is written',
+      kind: 'clip',
+      src: '/work/joebot.mp4',
+      poster: '/work/joebot.webp',
+      alt: 'Recording of a JOEBOT session: it finds a bug, shows the edit and waits for a yes',
     },
   },
   {
     slug: 'gamedeck',
+    how: 'Open a game and the edge handle lights up. Swipe it for stats and tools. Close the game and your phone goes back to how it was.',
     name: 'GameDeck',
     status: 'Android app',
     pitch: 'A performance HUD that sits on the edge of your screen over any game.',
@@ -123,11 +153,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'frost',
+    how: 'Open it and your songs are there. The lyrics follow the song, and you can tap any line to jump to it.',
     name: 'Frost Music Player',
     status: 'Android app',
     pitch: 'An offline music player that starts fast and keeps playing in the background.',
     proof: [
-      'About 2 MB release APK, runs on Android 6 to 15',
+      'Under 3 MB release APK, runs on Android 6 to 15',
       'Equalizer, bass boost, sleep timer and two home screen widgets',
       'No accounts, no ads, no tracking',
     ],
@@ -148,16 +179,17 @@ export const projects: Project[] = [
 ];
 
 export const extras: { name: string; note: string; href: string }[] = [
+  { name: 'Chrono Player', note: 'plays your videos and streams', href: 'https://github.com/JoeBuildsThings/chrono-video-player' },
   { name: 'CGPA Calculator', note: 'built around the UNIOSUN 5.0 grading scale', href: 'https://github.com/JoeBuildsThings/cgpa-calculator' },
   { name: 'Mono Tracker', note: 'offline habit tracker on SQLite', href: 'https://github.com/JoeBuildsThings/mono-tracker' },
   { name: 'Vibeo', note: 'feeds plus messaging, still cooking', href: 'https://github.com/JoeBuildsThings/Vibeo' },
 ];
 
 export const skills = [
-  { label: 'Web apps', tone: 'yellow' },
-  { label: 'Security', tone: 'green' },
-  { label: 'AI agents', tone: 'pink' },
-  { label: 'Android', tone: 'blue' },
+  { label: 'Web apps', note: 'Synsorempire and Hintly', tone: 'yellow' },
+  { label: 'Security', note: 'NetRecon', tone: 'green' },
+  { label: 'AI agents', note: 'JOEBOT', tone: 'pink' },
+  { label: 'Android', note: 'GameDeck, Frost and Chrono Player', tone: 'blue' },
 ] as const;
 
 export const focus = ['JOEBOT v2', 'Security+ prep', 'Local models on Ollama'];

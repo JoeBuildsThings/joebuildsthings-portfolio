@@ -91,6 +91,39 @@ const faqSchema = {
     <script>
       // iOS Safari only shows :active tap states when a touch listener exists.
       document.addEventListener('touchstart', () => {}, { passive: true });
+
+      // Anything marked draw or data-play runs its animation once, the first time it is properly in view.
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const once = document.querySelectorAll('.draw, [data-play]');
+      if (!calm && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            io.unobserve(e.target);
+            e.target.classList.replace('wait', 'play');
+          }
+        }, { rootMargin: '0px 0px -18% 0px' });
+        for (const el of once) {
+          el.classList.add('wait');
+          io.observe(el);
+        }
+      }
+
+      // The nav tab follows the section you are reading.
+      const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.nav nav a')];
+      const parts = tabs.map((a) => document.querySelector<HTMLElement>(a.hash)).filter((x): x is HTMLElement => !!x);
+      let queued = false;
+      const mark = () => {
+        queued = false;
+        const line = window.innerHeight * 0.4;
+        let now = parts[0];
+        for (const p of parts) if (p.getBoundingClientRect().top <= line && p.getBoundingClientRect().top >= now.getBoundingClientRect().top) now = p;
+        for (const a of tabs) a.hash === `#${now.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      };
+      if (parts.length) {
+        window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+        mark();
+      }
     </script>
   </body>
 </html>
