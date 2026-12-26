@@ -89,6 +89,26 @@ const faqSchema = {
       <slot />
     </div>
     <script>
+      // If the stylesheet was lost on a weak connection, ask for it again instead of leaving the page bare.
+      const styled = () => getComputedStyle(document.documentElement).getPropertyValue('--paper') !== '';
+      const sheet = document.querySelector<HTMLLinkElement>('link[rel="stylesheet"]');
+      const maxTries = 5;
+      let tries = 0;
+      const refetch = () => {
+        if (!sheet || styled() || tries >= maxTries) return;
+        tries += 1;
+        const again = document.createElement('link');
+        again.rel = 'stylesheet';
+        again.href = `${sheet.href}?retry=${tries}`;
+        again.addEventListener('error', () => {
+          again.remove();
+          window.setTimeout(refetch, 500 * 2 ** tries);
+        });
+        document.head.append(again);
+      };
+      refetch();
+      window.addEventListener('online', () => { tries = 0; refetch(); });
+
       // iOS Safari only shows :active tap states when a touch listener exists.
       document.addEventListener('touchstart', () => {}, { passive: true });
 

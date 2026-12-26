@@ -11,6 +11,8 @@ export default defineConfig({
   vite: {
     build: {
       assetsInlineLimit: 0,
+      // One stylesheet for the whole site, so a weak connection can never deliver half the design.
+      cssCodeSplit: false,
       sourcemap: false,
     },
   },
